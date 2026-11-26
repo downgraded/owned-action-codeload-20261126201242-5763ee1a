@@ -1,0 +1,13 @@
+# $Format:%D$
+name: Inert codeload marker observer
+description: Reports whether a harmless archive comment changed
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        if grep -F veria "$GITHUB_ACTION_PATH/action.yml"; then
+          echo ACTION_ARCHIVE_VERIA=1
+        else
+          echo ACTION_ARCHIVE_VERIA=0
+        fi
